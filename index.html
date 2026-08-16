@@ -1,0 +1,99 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Mi Carro — No olvides dónde lo dejaste</title>
+<meta name="description" content="Guarda la ubicación GPS de tu carro estacionado y encuentra el camino de regreso." />
+
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#2563eb" />
+<link rel="icon" href="icons/icon-192.png" type="image/png" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Mi Carro" />
+
+<link rel="stylesheet" href="styles.css" />
+
+<div class="app">
+  <header class="app-header">
+    <h1><span aria-hidden="true">🚗</span> Mi Carro</h1>
+    <p class="subtitle">Guarda dónde estacionaste y encuentra el camino de regreso</p>
+    <button id="btn-install" class="btn btn-primary btn-install hidden" type="button">
+      <span aria-hidden="true">⬇️</span> Instalar app
+    </button>
+  </header>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <main>
+    <section class="card last-location" aria-labelledby="last-location-title">
+      <h2 id="last-location-title">Última ubicación guardada</h2>
+      <div id="last-location-content">
+        <p class="empty-state">Aún no has guardado ninguna ubicación.</p>
+      </div>
+    </section>
+
+    <section class="card actions">
+      <div class="field">
+        <label for="note-input">Nota (opcional)</label>
+        <input type="text" id="note-input" placeholder="Ej: Piso 3, sección B" maxlength="100" autocomplete="off" />
+      </div>
+      <div class="actions-buttons">
+        <button id="btn-save" class="btn btn-primary" type="button">
+          <span aria-hidden="true">📍</span> Guardar ubicación actual
+        </button>
+        <button id="btn-return" class="btn btn-secondary" type="button" disabled>
+          <span aria-hidden="true">🧭</span> Regresar a mi carro
+        </button>
+      </div>
+    </section>
+
+    <section class="card history-section" aria-labelledby="history-title">
+      <div class="history-header">
+        <h2 id="history-title">Historial</h2>
+        <button id="btn-clear-all" class="btn btn-danger-outline" type="button" disabled>
+          Eliminar todo
+        </button>
+      </div>
+      <ul id="history-list" class="history-list">
+        <li class="empty-state">No hay estacionamientos guardados todavía.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Hecho con HTML, CSS y JavaScript puro. Tus datos se guardan solo en este dispositivo.</p>
+  </footer>
+</div>
+
+<!-- Modal: elegir modo de regreso -->
+<div id="modal-overlay" class="modal-overlay hidden">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h2 id="modal-title">¿Cómo quieres regresar?</h2>
+    <p>Elige tu modo de transporte para trazar la ruta en Google Maps.</p>
+    <div class="modal-actions">
+      <button id="btn-walking" class="btn btn-primary" type="button">
+        <span aria-hidden="true">🚶</span> Caminando
+      </button>
+      <button id="btn-driving" class="btn btn-primary" type="button">
+        <span aria-hidden="true">🚗</span> En carro
+      </button>
+    </div>
+    <button id="btn-modal-cancel" class="btn btn-text" type="button">Cancelar</button>
+  </div>
+</div>
+
+<!-- Modal: confirmar eliminar todo -->
+<div id="confirm-overlay" class="modal-overlay hidden">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Eliminar todo el historial</h2>
+    <p>Esta acción no se puede deshacer. ¿Deseas continuar?</p>
+    <div class="modal-actions">
+      <button id="btn-confirm-delete" class="btn btn-danger" type="button">Sí, eliminar todo</button>
+    </div>
+    <button id="btn-confirm-cancel" class="btn btn-text" type="button">Cancelar</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+
